@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9ec4,#ffd6e7);
+text-align:center;
+color:white;
+}
+
+.box{
+padding:20px;
+}
+
+input{
+padding:12px;
+font-size:18px;
+border:none;
+border-radius:10px;
+outline:none;
+width:200px;
+text-align:center;
+}
+
+button{
+margin-top:10px;
+padding:10px 20px;
+font-size:16px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+background:#ff3d7f;
+color:white;
+}
+
+#error{
+color:white;
+margin-top:10px;
+display:none;
+}
+
+#main{
+display:none;
+}
+
+#noBtn{
+position:absolute;
+padding:15px 25px;
+border-radius:30px;
+border:none;
+background:white;
+color:#ff3d7f;
+}
+
+#yesBtn{
+padding:15px 25px;
+border-radius:30px;
+border:none;
+background:#ff3d7f;
+color:white;
+}
+
+.heart{
+position:absolute;
+animation:float 4s linear forwards;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-800px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="login" class="box">
+<h2>Enter Password ❤️</h2>
+<input type="password" id="pass" placeholder="••••••">
+<br>
+<button onclick="check()">Unlock</button>
+<div id="error">Wrong password 🙈</div>
+</div>
+
+<div id="main" class="box">
+<h1>💖 Hey Sohaila 💖</h1>
+<p>Do you miss Ramy?</p>
+
+<button id="yesBtn">Yes ❤️</button>
+<button id="noBtn">No 🙈</button>
+</div>
+
+<script>
+
+function check(){
+let p = document.getElementById("pass").value;
+
+if(p === "sohaila"){
+document.getElementById("login").style.display="none";
+document.getElementById("main").style.display="block";
+}else{
+document.getElementById("error").style.display="block";
+}
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", move);
+noBtn.addEventListener("click", move);
+noBtn.addEventListener("touchstart", move);
+
+function move(){
+let x = Math.random()*(window.innerWidth-100);
+let y = Math.random()*(window.innerHeight-100);
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+
+document.getElementById("yesBtn").addEventListener("click", ()=>{
+
+for(let i=0;i<70;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*window.innerWidth+"px";
+h.style.top=window.innerHeight+"px";
+document.body.appendChild(h);
+}
+
+document.getElementById("main").innerHTML=`
+<h1>❤️ I knew it ❤️</h1>
+<p>Then I'll see you at Bonoo Cafe ☕</p>
+`;
+
+});
+
+</script>
+
+</body>
+</html>
